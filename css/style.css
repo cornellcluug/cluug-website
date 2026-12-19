@@ -1,0 +1,261 @@
+/* reset */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* taken from cornell's official branding page */
+  --carnelian: #b31b1b;
+  --dark-gray: #222222;
+  --white: #ffffff;
+
+  --light-gray: #f7f7f7;
+  --dark-warm-gray: #a2998b;
+  --sea-gray: #9fad9f;
+
+  --link-blue: #006699;
+  --green: #4b7b2b;
+  --orange: #d47500;
+  --secondary-red: #df1e12;
+  --secondary-red-graphic: #ef4035;
+  --navy: #073949;
+
+  --color-bg: var(--white);
+  --color-text: var(--dark-gray);
+  --color-heading: var(--carnelian);
+  --color-link: var(--link-blue);
+  --color-surface: var(--light-gray);
+  --color-banner: var(--carnelian);
+  --color-on-banner: var(--white);
+  --max-width: 1100px;
+  --space: 1rem;
+
+  --font-sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
+  --font-serif: "Palatino Linotype", Palatino, "Palatino LT STD", "Book Antiqua",
+    "URW Palladio L", P052, "TeX Gyre Pagella", Georgia, serif;
+  --font: var(--font-sans);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--link-blue);
+  outline-offset: 2px;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: var(--space);
+  color: var(--color-heading);
+}
+
+.section h2::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-top: 0.5rem;
+  background: var(--secondary-red-graphic);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  background: var(--color-banner);
+  color: var(--color-on-banner);
+  z-index: 10;
+}
+
+.site-header a:focus-visible,
+.site-header button:focus-visible {
+  outline-color: var(--white);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 4rem;
+}
+
+.logo {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.25rem;
+  color: var(--color-on-banner);
+}
+
+.site-nav ul {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.site-nav a {
+  color: var(--color-on-banner);
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--color-on-banner);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.hero {
+  padding: 3rem 0;
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.hero p {
+  color: var(--color-text);
+  font-size: 1.125rem;
+}
+
+main p {
+  margin-top: 1rem;
+}
+
+.section {
+  padding: 4rem 0;
+}
+
+.section:nth-child(odd) {
+  background: var(--color-surface);
+}
+
+.news-box {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: var(--color-bg);
+  border: 1px solid #dddddd;
+  border-top: 4px solid var(--carnelian);
+  border-radius: 4px;
+  text-align: center;
+}
+
+.news-box h2::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.news-list {
+  list-style: none;
+}
+
+.news-list li {
+  padding: 1rem 0;
+  border-top: 1px solid #e5e5e5;
+}
+
+.news-list li:first-child {
+  border-top: none;
+}
+
+.news-list time {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #666666;
+}
+
+.site-footer {
+  padding: 2rem 0;
+  background: var(--dark-gray);
+  color: var(--light-gray);
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.6rem 2rem;
+  background: var(--carnelian);
+  color: var(--white);
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.button:hover {
+  background: var(--secondary-red);
+  text-decoration: none;
+}
+
+
+@media (max-width: 640px) {
+  .nav-toggle {
+    display: block;
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 4rem;
+    left: 0;
+    right: 0;
+    background: var(--color-banner);
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .site-nav.open {
+    display: block;
+  }
+
+  .site-nav ul {
+    flex-direction: column;
+    gap: 0;
+    padding: var(--space);
+  }
+
+  .site-nav li {
+    padding: 0.5rem 0;
+  }
+}
