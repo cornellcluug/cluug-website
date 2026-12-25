@@ -118,10 +118,31 @@ h1, h2, h3 {
 }
 
 .logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   font-family: var(--font-serif);
   font-weight: 400;
   font-size: 1.25rem;
+  line-height: 1.2;
   color: var(--color-on-banner);
+}
+
+.logo-marks {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo-marks img {
+  width: auto;
+  height: 3rem;
+}
+
+.logo-tux {
+  position: relative;
+  z-index: 1;
+  margin-right: -0.6rem;
 }
 
 .site-nav ul {
